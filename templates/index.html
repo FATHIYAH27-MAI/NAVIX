@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NAVIX | Smart Indoor Navigation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">N</span>
+            <span>NAVIX</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#navigation">Navigation</a>
+            <a href="#about">About</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="welcome-label">
+                WELCOME TO BINTULU PORT
+            </p>
+
+            <h1>
+                Find Your Way.<br>
+                <span>Navigate Easily.</span>
+            </h1>
+
+            <p class="hero-description">
+                NAVIX helps visitors and staff navigate
+                buildings, floors and departments with ease.
+            </p>
+
+            <a href="#navigation" class="primary-button">
+                Start Navigation
+            </a>
+
+        </div>
+
+
+        <div class="hero-card">
+
+            <div class="location-icon">⌖</div>
+
+            <p class="card-label">
+                YOUR CURRENT LOCATION
+            </p>
+
+            <h2>{{ current_location }}</h2>
+
+            <p class="location-status">
+                You are ready to explore.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- NAVIGATION SECTION -->
+    <section class="navigation-section" id="navigation">
+
+        <div class="section-heading">
+
+            <p class="section-label">
+                INDOOR NAVIGATION
+            </p>
+
+            <h2>Where do you want to go?</h2>
+
+            <p>
+                Choose your destination to get directions.
+            </p>
+
+        </div>
+
+
+        <!-- TWO COLUMN LAYOUT -->
+        <div class="navigation-layout">
+
+
+            <!-- DESTINATION SEARCH -->
+            <div class="search-card">
+
+                <div class="search-icon">⌕</div>
+
+                <div class="search-content">
+
+                    <h3>Find a Destination</h3>
+
+                    <p>
+                        Select a floor or department to begin
+                        your navigation.
+                    </p>
+
+
+                    <form action="/#navigation" method="GET">
+
+                        <select name="destination" required>
+
+                            <option value="">
+                                Select your destination
+                            </option>
+
+                            <option value="IT Department"
+                            {% if selected_destination == "IT Department" %}selected{% endif %}>
+                                IT Department
+                            </option>
+
+                            <option value="IT and Digital"
+                            {% if selected_destination == "IT and Digital" %}selected{% endif %}>
+                                IT and Digital
+                            </option>
+
+                            <option value="IT NT"
+                            {% if selected_destination == "IT NT" %}selected{% endif %}>
+                                IT NT
+                            </option>
+
+                        </select>
+
+
+                        <button type="submit" class="search-button">
+                            Find Location
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAVIGATION ROUTE RESULT -->
+            {% if destination_info %}
+
+            <div class="directions-card">
+
+                <p class="section-label">
+                    YOUR NAVIGATION ROUTE
+                </p>
+
+                <h2>Navigation Details</h2>
+
+
+                <!-- START AND DESTINATION -->
+                <div class="route-summary">
+
+                    <div class="route-box">
+
+                        <span>STARTING POINT</span>
+
+                        <h3>📍 Lobby</h3>
+
+                    </div>
+
+
+                    <div class="route-arrow">
+                        →
+                    </div>
+
+
+                    <div class="route-box">
+
+                        <span>DESTINATION</span>
+
+                        <h3>
+                            📍 {{ selected_destination }}
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FLOOR INFORMATION -->
+                <div class="floor-info">
+
+                    <strong>Floor:</strong>
+                    {{ destination_info.floor }}
+
+                </div>
+
+
+                <!-- DIRECTIONS -->
+                <h3 class="steps-title">
+                    Step-by-Step Directions
+                </h3>
+
+
+                <div class="steps-list">
+
+                    {% for step in destination_info.directions %}
+
+                    <div class="step-item">
+
+                        <div class="step-number">
+                            {{ loop.index }}
+                        </div>
+
+                        <p>{{ step }}</p>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <!-- BEFORE DESTINATION IS SELECTED -->
+            <div class="directions-card empty-route">
+
+                <div class="empty-icon">⌖</div>
+
+                <h2>Navigation Details</h2>
+
+                <p>
+                    Your navigation route will appear here
+                    after you select a destination.
+                </p>
+
+                <div class="empty-route-info">
+                    <span>STARTING POINT</span>
+                    <h3>📍 Lobby</h3>
+                </div>
+
+                <div class="empty-route-info">
+                    <span>DESTINATION</span>
+                    <h3>Not selected</h3>
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="features-section" id="about">
+
+        <div class="section-heading">
+
+            <p class="section-label">
+                NAVIX FEATURES
+            </p>
+
+            <h2>Navigate with Confidence</h2>
+
+        </div>
+
+
+        <div class="feature-container">
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">▦</div>
+
+                <h3>Indoor Map</h3>
+
+                <p>
+                    View building layouts and identify
+                    your destination.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">➜</div>
+
+                <h3>Step-by-Step Directions</h3>
+
+                <p>
+                    Follow clear directions to reach
+                    your destination.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">▣</div>
+
+                <h3>QR Code Access</h3>
+
+                <p>
+                    Scan the QR code at the lobby
+                    to access NAVIX.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAP PREVIEW SECTION -->
+  
+
+<!-- INDOOR MAP SECTION -->
+<section class="map-section" id="indoor-map">
+
+    <div class="section-heading">
+        <p class="section-label">BUILDING DIRECTORY</p>
+        <h2>Explore the Building</h2>
+        <p>View your selected destination and suggested route.</p>
+    </div>
+
+    <div class="indoor-map-container">
+
+        <div class="map-header">
+            <div>
+                <h3>Level 6</h3>
+                <p>Bintulu Port - IT Department</p>
+            </div>
+            <span class="map-label">ILLUSTRATIVE MAP</span>
+        </div>
+
+        <!-- LIFT -->
+        <div class="lift-area">
+            <div class="map-location lift">
+                <span class="map-icon">↕</span>
+                <strong>Lift</strong>
+                <small>Starting Point</small>
+            </div>
+        </div>
+
+        <!-- ROUTE TO CORRIDOR -->
+        <div class="route-connector
+            {% if selected_destination %}route-active{% endif %}">
+        </div>
+
+        <!-- CORRIDOR -->
+        <div class="corridor">
+            <span>MAIN CORRIDOR</span>
+        </div>
+
+       
+<!-- DEPARTMENT ROOMS -->
+<div class="department-map">
+
+    <!-- IT AND DIGITAL -->
+    <div class="department-room
+        {% if selected_destination == 'IT and Digital' %}active-location{% endif %}">
+
+        <span class="room-icon">▣</span>
+        <h4>IT and Digital</h4>
+        <p>Department</p>
+
+        {% if selected_destination == 'IT and Digital' %}
+        <span class="selected-label">YOUR DESTINATION</span>
+        {% endif %}
+
+        <div class="room-route
+            {% if selected_destination == 'IT and Digital' %}route-active{% endif %}">
+        </div>
+
+    </div>
+
+
+    <!-- IT NT -->
+    <div class="department-room
+        {% if selected_destination == 'IT NT' %}active-location{% endif %}">
+
+        <span class="room-icon">▣</span>
+        <h4>IT NT</h4>
+        <p>Department</p>
+
+        {% if selected_destination == 'IT NT' %}
+        <span class="selected-label">YOUR DESTINATION</span>
+        {% endif %}
+
+        <div class="room-route
+            {% if selected_destination == 'IT NT' %}route-active{% endif %}">
+        </div>
+
+    </div>
+
+</div>
+
+
+        <!-- ROUTE INFORMATION -->
+        {% if selected_destination %}
+
+        <div class="map-route-info">
+            <span class="route-info-icon">➜</span>
+            <div>
+                <strong>Suggested Route</strong>
+                <p>Lift → Main Corridor → {{ selected_destination }}</p>
+            </div>
+        </div>
+
+        {% else %}
+
+        <div class="map-route-info">
+            <span class="route-info-icon">ⓘ</span>
+            <div>
+                <strong>No destination selected</strong>
+                <p>Select a destination to view the suggested route.</p>
+            </div>
+        </div>
+
+        {% endif %}
+
+        <!-- MAP LEGEND -->
+        <div class="map-legend">
+            <div>
+                <span class="legend-dot"></span>
+                Selected Destination
+            </div>
+            <div>
+                <span class="legend-dot normal"></span>
+                Other Locations
+            </div>
+        </div>
+
+        <p class="map-disclaimer">
+            Note: This is a temporary illustrative layout.
+            Actual routes and room positions must be verified
+            using the official building floor plan.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <h2>NAVIX</h2>
+
+        <p>
+            Smart Indoor Navigation System
+        </p>
+
+        <p class="copyright">
+            © 2026 NAVIX. All rights reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+</html>
